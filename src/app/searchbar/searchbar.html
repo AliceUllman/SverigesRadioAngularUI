@@ -1,0 +1,27 @@
+<input type="text" [(ngModel)]="searchReq">
+<button (click)="isProgram.set(false); onSearchChannels()">Search channels</button>
+<button (click)=" isProgram.set(true); onSearchPrograms()">Search programs</button>
+
+
+@if(isProgram())
+{
+<div class="results-list">
+  @for(program of programs; track program.id)
+  {
+  <div class="search-result">
+    <button>{{ program.name }}</button>
+  </div>
+  }
+</div>
+}
+@else {
+
+<div class="results-list">
+  @for(channel of channels; track channel.id)
+  {
+  <div class="search-result">
+    <button>{{ channel.name }}</button>
+  </div>
+  }
+</div>
+}
