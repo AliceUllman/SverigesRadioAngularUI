@@ -10,7 +10,7 @@
   @for(program of programs; track program.id)
   {
   <div class="search-result">
-    <button>{{ program.name }}</button>
+    <button (click)="seeProgramInformation(program.id)">{{ program.name }} </button>
   </div>
   }
 </div>
@@ -21,7 +21,7 @@
   @for(channel of channels; track channel.id)
   {
   <div class="search-result">
-    <button>{{ channel.name }}</button>
+    <button (click)="seeChannelInformation(channel.id)">{{ channel.name }}</button>
   </div>
   }
 </div>

@@ -1,5 +1,6 @@
-import { Component, input, computed, signal } from '@angular/core';
+import { Component, input, computed, signal, inject } from '@angular/core';
 import { ChannelDto } from '../../client/dto/channel-dto';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -23,4 +24,12 @@ export class RadioChannel {
     console.log(this.channel())
   }
 
+  private router = inject(Router)
+
+  seeChannelInformation(id:number)
+  {
+    this.router.navigate(["/information", id], {
+      queryParams: {isProgram: false}
+    });
+  }
 }

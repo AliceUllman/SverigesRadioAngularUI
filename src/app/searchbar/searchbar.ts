@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RadioService } from '../service/radio-service';
 import { FormsModule } from '@angular/forms';
 import { ProgramDto } from '../client/dto/program-dto';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [FormsModule],
@@ -21,6 +22,7 @@ export class Searchbar {
 
   isProgram = signal(false);
 
+  private router = inject(Router)
 
   onSearchChannels() {
     this._radioService.getFilteredChannels(this.searchReq()).subscribe((data) => {
@@ -31,6 +33,20 @@ export class Searchbar {
   onSearchPrograms() {
     this._radioService.getFilteredPrograms(this.searchReq()).subscribe((data) => {
       this.programs= data;
+    });
+  }
+
+  seeProgramInformation(id:number)
+  {
+    this.router.navigate(["/information", id], {
+      queryParams: {isProgram: true}
+    });
+  }
+
+  seeChannelInformation(id:number)
+  {
+    this.router.navigate(["/information", id], {
+      queryParams: {isProgram: false}
     });
   }
 }

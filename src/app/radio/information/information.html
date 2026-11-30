@@ -1,0 +1,10 @@
+@if (item(); as data) {
+  <h2>{{ data.name }}</h2>
+
+  @if ('tagline' in data) {
+    <p>{{ data.tagline }}</p>
+    <img [src]="data.image">
+  } @else {
+    <p>{{ data.description }}</p>
+  }
+}
