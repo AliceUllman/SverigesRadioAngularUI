@@ -1,7 +1,5 @@
-<p>radio-ui works!</p>
-
-<button (click)="getChannels()" >Click</button>
-
-
-
 <app-searchbar />
+
+@for (channel of channels(); track channel.id) {
+  <app-radio-channel [channel]="channel" />
+}

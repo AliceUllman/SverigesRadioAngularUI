@@ -1,0 +1,22 @@
+
+<div class="channel-container">
+  <div class="text-container">
+    <div class="channel-name">
+      {{channel().name}}
+    </div>
+
+    <div class="channel-tagline">
+      {{channel().tagline}}
+    </div>
+  </div>
+  <div class="img-container">
+    <img class="channel-img" [src]="channel()?.image" [alt]="channel().name">
+  </div>
+
+  <audio controls class="audio">
+    <source [src]="mp3()" type="audio/mpeg">
+    Your browser does not support the html audio element.
+  </audio>
+</div>
+
+
