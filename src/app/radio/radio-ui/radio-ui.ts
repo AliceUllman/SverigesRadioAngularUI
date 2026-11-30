@@ -3,9 +3,10 @@ import { Component, inject, signal } from '@angular/core';
 import { RadioService } from '../../service/radio-service';
 import { RadioChannel } from '../radio-channel/radio-channel';
 import { Searchbar } from '../../searchbar/searchbar';
+import { Header } from '../header/header';
 
 @Component({
-  imports: [RadioChannel, Searchbar],
+  imports: [RadioChannel, Searchbar, Header],
   selector: 'app-radio-ui',
   styleUrl: './radio-ui.css',
   templateUrl: './radio-ui.html',
