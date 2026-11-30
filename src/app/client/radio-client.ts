@@ -12,8 +12,8 @@ export class RadioClient {
   private _client = inject(HttpClient)
 
   getAllChannels(){
-    return this._client.get("https://api.sr.se/api/v2/channels/" ,
-    {responseType: "text"}
+    return this._client.get<ResponseDto>("https://api.sr.se/api/v2/channels/?format=json"
     );
   }
+
 }
