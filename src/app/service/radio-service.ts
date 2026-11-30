@@ -22,4 +22,12 @@ export class RadioService {
         map(response => response.channels.filter(channel => channel.name.toLowerCase().includes(searchReq.toLowerCase())))
       );
   }
+
+  getFilteredPrograms(searchReq : string)
+  {
+    return this._radioClient.getAllPrograms().pipe(
+      map(response => response.programs.filter(program => program.name.toLowerCase().includes(searchReq.toLowerCase())))
+    );
+  }
+
 }

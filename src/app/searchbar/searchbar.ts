@@ -2,6 +2,7 @@ import { ChannelDto } from './../client/dto/channel-dto';
 import { Component, inject, signal } from '@angular/core';
 import { RadioService } from '../service/radio-service';
 import { FormsModule } from '@angular/forms';
+import { ProgramDto } from '../client/dto/program-dto';
 
 @Component({
   imports: [FormsModule],
@@ -10,27 +11,26 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './searchbar.html',
 })
 export class Searchbar {
+  private _radioService = inject(RadioService);
 
-  private _radioService = inject(RadioService)
+  channels: ChannelDto[] = [];
 
-   channels: ChannelDto[] = [];
+  programs: ProgramDto[] = [];
 
-   searchReq = signal("");
+  searchReq = signal('');
 
-
-   onSearchChannels()
-   {
-      this._radioService.getFilteredChannels(this.searchReq()).subscribe(
-        (data) => {
-          this.channels = data;
-        }
-      );
-   }
+  isProgram = signal(false);
 
 
-   onSearchPrograms(){
+  onSearchChannels() {
+    this._radioService.getFilteredChannels(this.searchReq()).subscribe((data) => {
+      this.channels = data;
+    });
+  }
 
-   }
-
-
+  onSearchPrograms() {
+    this._radioService.getFilteredPrograms(this.searchReq()).subscribe((data) => {
+      this.programs= data;
+    });
+  }
 }
