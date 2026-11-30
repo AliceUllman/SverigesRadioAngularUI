@@ -1,5 +1,8 @@
 export interface ChannelDto {
   id: number,
   name: string,
-  img: string
+  image: string,
+  tagline: string,
+  color: string,
+  siteurl: string,
 }
