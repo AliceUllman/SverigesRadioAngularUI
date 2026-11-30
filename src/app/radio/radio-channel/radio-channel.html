@@ -1,5 +1,5 @@
-
-<div class="channel-container" [style.background-color]="'#' + channel()?.color + '20'" [style.border]="'1px solid #' + channel()?.color">
+<div class="channel-container" [style.background-color]="'#' + channel()?.color + '20'"
+  [style.border]="'1px solid #' + channel()?.color">
   <div class="img-container">
     <img class="channel-img" [src]="channel()?.image" [alt]="channel().name">
   </div>
@@ -9,6 +9,7 @@
       {{channel().name}}
     </div>
 
+    <button (click)="seeChannelInformation(channel().id)">More information</button>
     <div class="channel-tagline">
       {{channel().tagline}}
     </div>
@@ -23,7 +24,4 @@
   </div>
 
 
-  <button (click)="seeChannelInformation(channel().id)">More information</button>
 </div>
-
-
