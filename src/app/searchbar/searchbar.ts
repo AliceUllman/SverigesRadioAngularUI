@@ -1,9 +1,10 @@
 import { ChannelDto } from './../client/dto/channel-dto';
 import { Component, inject, signal } from '@angular/core';
 import { RadioService } from '../service/radio-service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-searchbar',
   styleUrl: './searchbar.css',
   templateUrl: './searchbar.html',

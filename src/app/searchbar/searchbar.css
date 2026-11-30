@@ -1,0 +1,17 @@
+.results-list{
+  height: 160px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow-x: hidden;
+}
+
+.search-result {
+  height: 40px;
+}
+
+.search-result button {
+width: 100%;
+height: 100%;
+text-align: left;
+}

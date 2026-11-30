@@ -1,1 +1,12 @@
 <p>searchbar works!</p>
+
+<input type="text" [(ngModel)]="searchReq" (input)="onSearch()">
+
+<div class="results-list">
+  @for(channel of channels; track channel.id)
+  {
+  <div class="search-result">
+    <button>{{ channel.name }}</button>
+  </div>
+  }
+</div>
