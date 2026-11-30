@@ -1,5 +1,6 @@
 <app-header />
-
-@for (channel of channels(); track channel.id) {
-  <app-radio-channel [channel]="channel" />
-}
+<div class="channel-grid">
+  @for (channel of channels(); track channel.id) {
+    <app-radio-channel [channel]="channel" />
+  }
+</div>
