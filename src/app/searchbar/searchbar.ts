@@ -18,7 +18,7 @@ export class Searchbar {
    searchReq = signal("");
 
 
-   onSearch()
+   onSearchChannels()
    {
       this._radioService.getFilteredChannels(this.searchReq()).subscribe(
         (data) => {
@@ -26,5 +26,11 @@ export class Searchbar {
         }
       );
    }
+
+
+   onSearchPrograms(){
+
+   }
+
 
 }

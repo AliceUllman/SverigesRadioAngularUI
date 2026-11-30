@@ -1,7 +1,6 @@
-<p>searchbar works!</p>
 
-<input type="text" [(ngModel)]="searchReq" (input)="onSearch()">
-
+<input type="text" [(ngModel)]="searchReq">
+<button (click)="onSearchChannels()">Search</button>
 <div class="results-list">
   @for(channel of channels; track channel.id)
   {
