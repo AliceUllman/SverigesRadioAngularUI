@@ -1,6 +1,10 @@
 
-<div class="channel-container">
-  <div class="text-container">
+<div class="channel-container" [style.background-color]="'#' + channel()?.color + '20'" [style.border]="'1px solid #' + channel()?.color">
+  <div class="img-container">
+    <img class="channel-img" [src]="channel()?.image" [alt]="channel().name">
+  </div>
+
+  <div class="content-container">
     <div class="channel-name">
       {{channel().name}}
     </div>
@@ -8,15 +12,18 @@
     <div class="channel-tagline">
       {{channel().tagline}}
     </div>
-  </div>
-  <div class="img-container">
-    <img class="channel-img" [src]="channel()?.image" [alt]="channel().name">
+
+    <div class="audio-container">
+      <audio controls class="audio" [style.background-color]="'#' + channel()?.color">
+        <source [src]="mp3()" type="audio/mpeg">
+        Your browser does not support the html audio element.
+      </audio>
+    </div>
+
   </div>
 
-  <audio controls class="audio">
-    <source [src]="mp3()" type="audio/mpeg">
-    Your browser does not support the html audio element.
-  </audio>
+
+
 </div>
 
 

@@ -1,23 +1,17 @@
-*{
-    border: 1px solid #ff0000;
-
-}
 .channel-container {
-  display: grid;
-  grid-template-columns: 120px 1fr; /* image left, text right */
+  display: flex;
+  width: fit-content;
+  height: fit-content;
   gap: 12px 16px;
-  max-width: 500px;
+  max-height: 500px;
   padding: 10px;
   margin: 10px;
 
   color: black;
-  border: 1px solid #000000;
   border-radius: 12px;
 }
 
 .img-container {
-  grid-column: 1;
-  grid-row: 1;
   width: 120px;
   height: 120px;
 }
@@ -29,9 +23,8 @@
   border-radius: 8px;
 }
 
-.text-container {
-  grid-row: 1;
-  grid-column: 2;
+.content-container {
+  max-width: 500px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -41,14 +34,25 @@
 
 .channel-name {
   font-size:large;
-  font-weight: 600;
+  font-weight: 800;
+  padding: 3px;
 }
 
 .channel-tagline {
   font-size: small;
+  padding: 3px;
+}
+
+.audio-container {
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  align-self: flex-end;
 }
 
 .audio {
-  grid-column: 2; /* span both columns */
+
+  display: block;
   width: 100%;
+  background: transparent
 }
