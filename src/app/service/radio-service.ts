@@ -30,4 +30,13 @@ export class RadioService {
     );
   }
 
+  getProgramById(id: number){
+    return this._radioClient.getProgramById(id);
+  }
+
+  getChannelById(id: number){
+
+    return this._radioClient.getChannelById(id);
+  }
+
 }
